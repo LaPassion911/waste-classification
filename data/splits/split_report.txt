@@ -1,0 +1,6 @@
+variant=original root=data/raw/garbage-classification-v2/original
+images found=12259 exact-duplicate files removed=0 (of which cross-class conflicts=0 hashes)
+seed=42 split=70/15/15 stratified
+train: 8581 {'battery': 529, 'biological': 489, 'cardboard': 988, 'clothes': 1325, 'glass': 1215, 'metal': 651, 'paper': 935, 'plastic': 1118, 'shoes': 1014, 'trash': 317}
+val: 1839 {'battery': 114, 'biological': 105, 'cardboard': 212, 'clothes': 283, 'glass': 260, 'metal': 139, 'paper': 201, 'plastic': 239, 'shoes': 218, 'trash': 68}
+test: 1839 {'battery': 113, 'biological': 105, 'cardboard': 211, 'clothes': 284, 'glass': 261, 'metal': 140, 'paper': 200, 'plastic': 240, 'shoes': 217, 'trash': 68}

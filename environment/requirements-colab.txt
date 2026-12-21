@@ -1,0 +1,9 @@
+# Google Colab (GPU runtime). Colab ALREADY ships torch, torchvision, numpy, pandas, scikit-learn,
+# matplotlib, seaborn, opencv-python(-headless), pillow, pyyaml, tabulate and tqdm with matching CUDA builds.
+# Do NOT install torch/torchvision here: that would replace Colab's CUDA build.
+# Installed automatically by scripts/colab_setup.py (first cell of every notebook).
+# Pinned to the versions tested locally (same model definitions and weight tags everywhere).
+timm==1.0.32
+grad-cam==1.5.7        # pytorch-grad-cam (Grad-CAM explainability)
+pyyaml>=6.0            # reads configs/config.yaml (normally preinstalled)
+tabulate>=0.9          # pandas .to_markdown() in notebook 08 (normally preinstalled)

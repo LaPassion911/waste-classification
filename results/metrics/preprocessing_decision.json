@@ -1,0 +1,14 @@
+{
+  "use_clahe": false,
+  "val_macro_f1_without": 0.7376705983751022,
+  "val_macro_f1_with": 0.7018698113316322,
+  "gain": -0.035800787043470006,
+  "rule": "enable if gain >= 0.005",
+  "ablation": {
+    "model": "mobilenetv2",
+    "epochs": 2,
+    "lr": 0.001,
+    "stage": "feature extraction"
+  },
+  "smoke_test": false
+}

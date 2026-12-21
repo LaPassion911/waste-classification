@@ -1,0 +1,10 @@
+# Optional bonus features only
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9   # image upload in FastAPI
+streamlit>=1.36           # or gradio, small front end
+onnx>=1.16
+onnxruntime>=1.18         # quantization / lightweight export bonus
+# Webcam client, person removal. Install these three separately with --no-deps, because mediapipe would otherwise add
+# opencv-contrib-python on top of opencv-python:
+#   pip install --no-deps mediapipe==1.4.0 absl-py==2.5.1 sounddevice==0.5.6

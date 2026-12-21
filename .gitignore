@@ -1,0 +1,30 @@
+# --- environment / tooling
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.gradio/
+# --- credentials (never commit)
+kaggle.json
+.kaggle/
+*.token
+# --- data: images are large; the Kaggle zip is the source (data/README.md).
+#     The split CSVs in data/splits/ ARE committed (they are final and shared by all models).
+data/raw/
+data/processed/
+cache_256.zip
+# --- trained weights (large): shared via a Google Drive link (models/README.md)
+outputs/
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+models/**/*.tflite
+*.ckpt
+# results/ (metrics JSON/CSV, figures, prediction CSVs) IS committed: it is the evidence.
+# --- personal data safety net
+*.xlsx
+*.xls
+# --- webcam screenshots show faces
+docs/screenshots/

@@ -1,0 +1,3 @@
+pytest>=8
+nbval>=0.11      # optional: re-run notebooks as tests
+ruff>=0.5

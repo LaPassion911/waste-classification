@@ -1,0 +1,8 @@
+{
+  "deployment_model": "convnext_tiny",
+  "display": "ConvNeXt-Tiny",
+  "rule": "highest validation macro-F1",
+  "val_macro_f1": 0.9502808378644323,
+  "test_macro_f1": 0.9563037678075492,
+  "lightweight_model": "mobilenetv2"
+}

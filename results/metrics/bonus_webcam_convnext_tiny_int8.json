@@ -1,0 +1,25 @@
+{
+  "model": "convnext_tiny_int8",
+  "kind": "onnx-int8",
+  "frames": 3208,
+  "seconds": 111.08826769999996,
+  "mean_fps": 28.87793703528965,
+  "model_ms_mean": 170.29172368420643,
+  "model_ms_median": 153.06884999995418,
+  "predictions_per_second": 0.5131054897168049,
+  "box_share": 0.95,
+  "smooth": 3,
+  "min_confidence": 0.6,
+  "face_check": false,
+  "method": "held",
+  "hardware": {
+    "python": "3.12.6",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cpu_threads": 4,
+    "cuda": false,
+    "gpu": null,
+    "timm": "1.0.32"
+  }
+}

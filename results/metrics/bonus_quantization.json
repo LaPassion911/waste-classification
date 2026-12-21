@@ -1,0 +1,70 @@
+{
+  "model": "convnext_tiny",
+  "smoke_test": false,
+  "hardware": {
+    "python": "3.12.6",
+    "torch": "2.15.0+cpu",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cpu_threads": 4,
+    "cuda": false,
+    "gpu": null,
+    "timm": "1.0.32"
+  },
+  "threads": 2,
+  "n_test": 1839,
+  "int8_setting": "weight ops, reduce_range",
+  "int8_settings_validation": {
+    "fp32 (reference)": {
+      "val_accuracy": 0.9521479064709081,
+      "val_macro_f1": 0.948049015479406,
+      "size_MB": 106.22891139984131
+    },
+    "all ops, 8-bit weights": {
+      "val_accuracy": 0.8461120174007613,
+      "val_macro_f1": 0.8210699966276016,
+      "size_MB": 27.22412872314453
+    },
+    "all ops, reduce_range": {
+      "val_accuracy": 0.9037520391517129,
+      "val_macro_f1": 0.8920002403972292,
+      "size_MB": 27.224092483520508
+    },
+    "weight ops, 8-bit weights": {
+      "val_accuracy": 0.9336595976073954,
+      "val_macro_f1": 0.9282543173580026,
+      "size_MB": 27.203161239624023
+    },
+    "weight ops, reduce_range": {
+      "val_accuracy": 0.9467101685698749,
+      "val_macro_f1": 0.9419237838840292,
+      "size_MB": 27.203161239624023
+    }
+  },
+  "results": {
+    "pytorch_fp32": {
+      "size_MB": 106.22378826141357,
+      "cpu_ms_b1_mean": 132.2134900000492,
+      "cpu_ms_b1_median": 127.75030000011611,
+      "test_accuracy": 0.9613920609026645,
+      "test_macro_f1": 0.9580406419367234,
+      "agree_with_pytorch": 1.0
+    },
+    "onnx_fp32": {
+      "size_MB": 106.22891139984131,
+      "cpu_ms_b1_mean": 106.36818199998743,
+      "cpu_ms_b1_median": 105.40159999982279,
+      "test_accuracy": 0.9613920609026645,
+      "test_macro_f1": 0.9580406419367234,
+      "agree_with_pytorch": 1.0
+    },
+    "onnx_int8": {
+      "size_MB": 27.203161239624023,
+      "cpu_ms_b1_mean": 82.5086740000188,
+      "cpu_ms_b1_median": 80.59620000040013,
+      "test_accuracy": 0.9516041326808048,
+      "test_macro_f1": 0.9462849260898917,
+      "agree_with_pytorch": 0.9733550842849374
+    }
+  }
+}

@@ -1,0 +1,87 @@
+# Central configuration: one file for Windows and Google Colab.
+# Every path is RELATIVE to the project root, so the same file works everywhere.
+# Project root = the env var AI_PROJECT_ROOT if set (Colab: /content/AI_Project), else the repo root.
+# Outputs root = the env var AI_OUTPUT_DIR if set (Colab: MyDrive/AI_Project_outputs), else outputs.dir below.
+# Decided by the user on 2026-12-09/10/11. Change only with a documented reason (docs/DECISIONS.md).
+
+project:
+  seed: 42
+  num_classes: 10
+  classes: [battery, biological, cardboard, clothes, glass, metal, paper, plastic, shoes, trash]
+
+data:
+  dataset: "Garbage Dataset v12 (Kaggle sumn2u/garbage-classification-v2), MIT"
+  variant: original
+  image_root: data/raw/garbage-classification-v2/original
+  splits_dir: data/splits             # train.csv / val.csv / test.csv (path,label); FINAL, never regenerate
+  # Step 1 of preprocessing, done ONCE per runtime: OpenCV resize so the SHORTER side is 256 px
+  # (INTER_AREA, aspect ratio kept). The cache mirrors the original paths. See docs/DECISIONS.md D4.
+  cache: {short_side: 256, dir: data/processed/cache_256}
+  image_size: 224                     # all six pretrained models and the custom CNN use 224x224
+  mlp_image_size: 64                  # MLP input is 64x64x3 = 12,288 values (see DECISIONS D7)
+  normalize: {mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+  augmentation:                       # TRAIN split only; val/test get resize + normalize only
+    random_resized_crop_scale: [0.6, 1.0]
+    horizontal_flip: 0.5
+    rotation_degrees: 15
+    color_jitter: {brightness: 0.2, contrast: 0.2, saturation: 0.2, hue: 0.02}
+  num_workers: 2                      # Colab has 2 vCPUs; the code uses 0 on Windows
+
+# OpenCV technique: CLAHE on the L channel of LAB. Notebook 01 measures its effect on the validation
+# set and writes results/metrics/preprocessing_decision.json, which every later notebook reads,
+# so the SAME preprocessing reaches all 8 models.
+opencv:
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: 8
+  min_val_gain_to_enable: 0.005       # enable CLAHE only if val macro-F1 improves by >= 0.5 points
+  ablation: {model: mobilenetv2, epochs: 2, lr: 1.0e-3}
+
+# The six pretrained models. timm name + pinned ImageNet-1k weight tag + Grad-CAM target layer.
+# InceptionV3 and Xception are left out (pool of 8, team of 6).
+models:
+  resnet50:       {timm_name: resnet50,        pretrained_tag: tv_in1k, batch_size: 64,  gradcam_layer: layer4,          display: ResNet50}
+  densenet121:    {timm_name: densenet121,     pretrained_tag: tv_in1k, batch_size: 48,  gradcam_layer: features.norm5,  display: DenseNet121}
+  mobilenetv2:    {timm_name: mobilenetv2_100, pretrained_tag: ra_in1k, batch_size: 128, gradcam_layer: bn2,             display: MobileNetV2}
+  efficientnetb0: {timm_name: efficientnet_b0, pretrained_tag: ra_in1k, batch_size: 96,  gradcam_layer: bn2,             display: EfficientNetB0}
+  convnext_tiny:  {timm_name: convnext_tiny,   pretrained_tag: fb_in1k, batch_size: 64,  gradcam_layer: stages.3,        display: ConvNeXt-Tiny}
+  vgg16:          {timm_name: vgg16,           pretrained_tag: tv_in1k, batch_size: 32,  gradcam_layer: features.29,     display: VGG16}
+
+# Baselines, trained from scratch on the same split. Total epoch cap = 15 (= 5 FE + 10 FT of the
+# pretrained models), so every model gets the same maximum number of passes over the training set.
+baselines:
+  mlp:        {hidden: [512, 256], dropout: 0.3, batch_size: 128, epochs: 15, lr: 1.0e-3, display: MLP}
+  custom_cnn: {channels: [32, 64, 128, 256], dropout: 0.3, batch_size: 64, epochs: 15, lr: 1.0e-3, display: Custom CNN}
+
+training:
+  device: auto                        # cuda if available, else cpu
+  mixed_precision: true               # torch.amp fp16 on CUDA (T4); ignored on CPU
+  class_weights: true                 # inverse frequency from the TRAIN split (imbalance ~4.2x)
+  drop_rate: 0.2                      # dropout before the new classifier (all six models)
+  feature_extraction: {epochs: 5,  lr: 1.0e-3, optimizer: adamw, weight_decay: 1.0e-4, scheduler: none}
+  fine_tuning:        {epochs: 10, lr: 1.0e-4, optimizer: adamw, weight_decay: 1.0e-4, scheduler: cosine, unfreeze: all}
+  early_stopping_patience: 3
+  monitor: val_macro_f1
+
+# Hyperparameter tuning: the SAME small grid for every pretrained model, judged on VALIDATION only.
+# Short runs (epochs below) pick the learning rate of each stage; the chosen value then gets the full budget.
+tuning:
+  fe_lr_grid: [3.0e-4, 1.0e-3, 3.0e-3]   # head learning rate, stage 1
+  ft_lr_grid: [3.0e-5, 1.0e-4, 3.0e-4]   # whole-network learning rate, stage 2
+  epochs_per_trial: 2
+  baseline_lr_grid: [3.0e-4, 1.0e-3, 3.0e-3]
+  baseline_epochs_per_trial: 3
+
+benchmark:
+  warmup: 10
+  gpu_repeats: 100
+  cpu_repeats: 20
+  throughput_batch: 64
+
+gradcam:
+  n_correct: 6
+  n_incorrect: 6
+
+outputs:
+  dir: outputs                        # local default; Colab sets AI_OUTPUT_DIR (Google Drive)
+  # sub-folders inside the outputs root: checkpoints/ (never committed), metrics/, figures/, predictions/
+  # After a Colab run, copy metrics/, figures/, predictions/ into results/ of the repo (docs/COLAB_RUNBOOK.md).
