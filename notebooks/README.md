@@ -2,7 +2,6 @@
 
 | Notebook | Content | Runs on |
 |---|---|---|
-| `00_colab_setup.ipynb` | runtime check: GPU, Drive, packages, data cache, timm names | Colab |
 | `01_data_eda_preprocessing_baselines.ipynb` | **shared notebook**: dataset, split integrity, EDA, preprocessing, augmentation, OpenCV CLAHE + ablation, MLP and custom-CNN baselines | Colab T4 |
 | `08_model_comparison.ipynb` | comparison of all 8 models, graphs, best model, trade-offs | laptop or Colab |
 | `09_bonus_onnx_quantization.ipynb` | ONNX export + INT8 quantisation: size / speed / accuracy | laptop CPU |

@@ -155,7 +155,6 @@ to `MyDrive/AI_Project_outputs/`. Step-by-step: [`docs/COLAB_RUNBOOK.md`](docs/C
 
 | Order | Notebook | Where | Purpose |
 |---|---|---|---|
-| 0 | `00_colab_setup` | Colab | runtime check (GPU, data, model names) |
 | 1 | `01_data_eda_preprocessing_baselines` | Colab | EDA, preprocessing, OpenCV/CLAHE decision, MLP + CNN baselines |
 | 2 | `Team_Model_Packages/<Member_Model>/MODEL_TRAINING_NOTEBOOK` (×6) | Colab | one per model: tuning, feature extraction, fine-tuning, test, efficiency, error analysis, Grad-CAM |
 | 3 | `08_model_comparison` | laptop or Colab | comparison table, graphs, best model, trade-offs |
@@ -229,7 +228,7 @@ See [`models/README.md`](models/README.md).
 ├── data/           README (source, licence, download), splits/ (final CSVs + SHA-256); raw/ is git-ignored
 ├── docs/           DECISIONS (choices and reasons), COLAB_RUNBOOK (how to reproduce the runs)
 ├── models/         trained weights (git-ignored; download link in models/README.md)
-├── notebooks/      00 setup · 01 data + baselines · 08 comparison · 09 quantisation
+├── notebooks/      01 data + baselines · 08 comparison · 09 quantisation
 ├── Team_Model_Packages/  one folder per member: the official, executed model notebook
 ├── results/        metrics JSON/CSV, figures, test predictions copied back from Colab (the evidence)
 ├── scripts/        Colab setup, data preparation, collect / verify results, README update

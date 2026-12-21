@@ -32,17 +32,17 @@ are ≈1.6 GB and are deleted automatically when its stage finishes).
 > in their own Drive; then notebook 01's `preprocessing_decision.json` must be copied into their uploaded
 > project folder at `results/metrics/`, see step 3.)
 
-## 1. Check the runtime (once): `notebooks/00_colab_setup.ipynb`
+## 1. Runtime setup
 
-Open it from Drive → *Open with Google Colaboratory* → *Runtime → Change runtime type → T4 GPU* →
-*Runtime → Run all*. Accept the Google Drive permission pop-up. The setup cell prints its log only when it
-finishes; the first time (unzip + building the image cache) that takes a few minutes, later runs are faster. Expected: `nvidia-smi` shows a Tesla T4; the setup prints
-`OK: dataset ready, every split path has its cached image`; all six timm names print `OK`; split sizes
-8581 / 1839 / 1839. The first run builds `MyDrive/AI_Project_data/cache_256.zip` (later notebooks reuse it).
+The first cell of every notebook sets up the runtime: open the notebook from Drive → *Open with Google
+Colaboratory* → *Runtime → Change runtime type → T4 GPU* → *Runtime → Run all*, and accept the Google Drive
+permission pop-up. The first run unzips the data and builds `MyDrive/AI_Project_data/cache_256.zip` (a few
+minutes); later notebooks reuse it. Expected: a Tesla T4, `OK: dataset ready, every split path has its cached
+image`, and split sizes 8581 / 1839 / 1839.
 
 ## 2. Run the notebooks (each: T4 runtime → *Run all*)
 
-| Order | Notebook | Owner (runs it, then writes its discussion cell) | What it saves to `AI_Project_outputs/` |
+| Order | Notebook | Owner | What it saves to `AI_Project_outputs/` |
 |---|---|---|---|
 | 1 | `01_data_eda_preprocessing_baselines.ipynb` | Nour (EDA), Areej (CLAHE), Youssef Amr (MLP), Youssef Farag (CNN) | `metrics/preprocessing_decision.json`, `metrics/mlp.json`, `metrics/custom_cnn.json`, EDA figures, `checkpoints/mlp_final.pt`, `checkpoints/custom_cnn_final.pt` |
 | 2 | `Team_Model_Packages/Ali_ResNet50/MODEL_TRAINING_NOTEBOOK.ipynb` | Ali | `metrics/resnet50.json`, figures, predictions, `checkpoints/resnet50_final.pt` |
