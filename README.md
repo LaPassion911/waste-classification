@@ -240,14 +240,14 @@ See [`models/README.md`](models/README.md).
 
 ## Team
 
-| No. | Full Name | Student ID |
-|---|---|---|
-| 1 | علي محمد باكري محمد | 931260056 |
-| 2 | نورالدين مصطفى عبدالفتاح عبدالغني | 931240393 |
-| 3 | يوسف محمد فرج عبدالعظيم | 931240433 |
-| 4 | يوسف عمرو مصطفى السيد | 931240427 |
-| 5 | يحيى محمد ممدوح محمد | 931240407 |
-| 6 | أريج سالم سعد | 931260145 |
+| No. | Full Name | Student ID | GitHub |
+|---|---|---|---|
+| 1 | علي محمد باكري محمد | 931260056 | [@LaPassion911](https://github.com/LaPassion911) |
+| 2 | نورالدين مصطفى عبدالفتاح عبدالغني | 931240393 | [@NourEldeenMostafa](https://github.com/NourEldeenMostafa) |
+| 3 | يوسف محمد فرج عبدالعظيم | 931240433 | [@youssefmohamd](https://github.com/youssefmohamd) |
+| 4 | يوسف عمرو مصطفى السيد | 931240427 | [@YoussefAmr05](https://github.com/YoussefAmr05) |
+| 5 | يحيى محمد ممدوح محمد | 931240407 | [@yahiakhatab9-cpu](https://github.com/yahiakhatab9-cpu) |
+| 6 | أريج سالم سعد | 931260145 | [@areejsalem249-wq](https://github.com/areejsalem249-wq) |
 
 ### Roles (initial allocation of work, not a statement about skills)
 
@@ -264,7 +264,6 @@ Model ownership was updated by the team on 2026-12-12 (`docs/DECISIONS.md` D22);
 
 Each pretrained-model owner does both feature extraction and fine-tuning of that model. Every member
 contributes through their own commits.
-GitHub usernames: *pending*.
 
 ### Contributing
 
