@@ -2,7 +2,8 @@
 
 Weight files are **not** committed (size; `.gitignore`). The brief allows "saved model(s) or a download link".
 
-**Download link (Google Drive): _pending: to be added by the team_ (runbook step 4.7).**
+**Download: [GitHub Release `v1.0-weights`](https://github.com/LaPassion911/waste-classification/releases/tag/v1.0-weights)** (10 files, 923 MB in total). Download the files you
+need and put them in this `models/` folder.
 
 Expected files (written by the notebooks to `AI_Project_outputs/checkpoints/` on Colab and copied here by
 `scripts/collect_results.py`):

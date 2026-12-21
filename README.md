@@ -216,7 +216,8 @@ or "not sure".
 
 Weights are not stored in git (size). After training, `<model>_final.pt` (fp32 `state_dict`, timm
 architecture + pinned tag from `configs/config.yaml`) for all 8 models will be shared here:
-**Google Drive link: _pending (to be added by the team)_.** Put the files in `models/` to use the apps.
+**Download: [GitHub Release `v1.0-weights`](https://github.com/LaPassion911/waste-classification/releases/tag/v1.0-weights)**. Put the files in `models/` to use the apps
+(the webcam client only needs `convnext_tiny_int8.onnx`, 27 MB).
 See [`models/README.md`](models/README.md).
 
 ## Repository layout
